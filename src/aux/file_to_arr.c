@@ -49,6 +49,8 @@ char	**file_to_arr(char *route)
 	int		fd;
 
 	height = file_height(route);
+	if (height < 0)
+		return (NULL);
 	arr = (char **)malloc((height + 1) * sizeof(char *));
 	if (!arr)
 		return (NULL);
@@ -56,7 +58,8 @@ char	**file_to_arr(char *route)
 	fd = open(route, O_RDONLY);
 	if (fd == -1)
 	{
-		printf("Error: Failed to open the map file.\n");
+		free(arr);
+		return (NULL);
 	}
 	while (++i < height)
 	{

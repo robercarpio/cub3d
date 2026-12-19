@@ -69,24 +69,40 @@ static void	init_settings(t_data *data)
 	data->ui.hover = BTN_NONE;
 }
 
-int	ft_init(t_data *data, char *route)
+/*
+** Reads the .cub file: wall textures, colors and map. The map rows are
+** copied, so the file can be released here.
+*/
+static int	load_file(t_data *data, char *route)
 {
 	char	**file;
+	int		ok;
 
+	file = file_to_arr(route);
+	if (!file)
+		return (0);
+	ok = init_textures(file, data);
+	data->map = ft_calloc(1, sizeof(t_map));
+	if (data->map)
+		*data->map = init_map(file);
+	free_arr(file);
+	return (ok && data->map && data->map->map);
+}
+
+int	ft_init(t_data *data, char *route)
+{
+	ft_bzero(data, sizeof(t_data));
 	data->mlx = mlx_init();
 	if (!data->mlx)
+	{
+		printf("Error\nCould not connect to the X server\n");
 		return (0);
+	}
 	data->width = SCREEN_WIDTH;
 	data->height = SCREEN_HEIGHT;
 	data->keys = ft_calloc(MAX_KEYCODE, sizeof(int));
-	if (!data->keys)
+	if (!data->keys || !load_file(data, route) || !parse(*data))
 		return (0);
-	file = file_to_arr(route);
-	init_textures(file, data);
-	data->map = malloc(sizeof(t_map));
-	if (!data->map)
-		return (0);
-	*data->map = init_map(file);
 	init_player(data);
 	load_xpm(data, &data->msg_open, "img/island/msg_open.xpm");
 	load_xpm(data, &data->msg_close, "img/island/msg_close.xpm");
@@ -101,15 +117,13 @@ int	ft_init(t_data *data, char *route)
 void	play(char *route)
 {
 	t_data	data;
-	t_map	map;
 
 	if (!cub_file(route))
-		printf("Error!\nInvalid map file\nUsage: ./cub3d <map.cub>\n");
-	else
 	{
-		ft_alloc_data(&data, &map);
-		ft_init(&data, route);
-		if (parse(data))
-			start_window(&data);
+		printf("Error!\nInvalid map file\nUsage: ./cub3d <map.cub>\n");
+		return ;
 	}
+	if (ft_init(&data, route))
+		start_window(&data);
+	free_data(&data);
 }

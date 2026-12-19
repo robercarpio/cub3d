@@ -12,31 +12,37 @@
 
 #include "cub.h"
 
+/*
+** The camera plane is the direction rotated 90 degrees clockwise, scaled
+** by 0.66 (field of view).
+*/
+static void	set_direction(t_player *p, char c)
+{
+	p->dir_x = (c == 'E') - (c == 'W');
+	p->dir_y = (c == 'S') - (c == 'N');
+	p->plane_x = -p->dir_y * 0.66;
+	p->plane_y = p->dir_x * 0.66;
+}
+
 void	init_player(t_data *data)
 {
 	int	x;
 	int	y;
 
-	y = 0;
-	while (data->map->map[y])
+	y = -1;
+	while (data->map->map[++y])
 	{
-		x = 0;
-		while (data->map->map[y][x])
+		x = -1;
+		while (data->map->map[y][++x])
 		{
-			if (data->map->map[y][x] == 'N' || data->map->map[y][x] == 'S' ||
-				data->map->map[y][x] == 'W' || data->map->map[y][x] == 'E')
+			if (ft_strchr("NSEW", data->map->map[y][x]))
 			{
 				data->player.x = x + 0.5;
 				data->player.y = y + 0.5;
-				data->player.dir_x = 0.0;
-				data->player.dir_y = -1.0;
-				data->player.plane_x = 0.66;
-				data->player.plane_y = 0.0;
+				set_direction(&data->player, data->map->map[y][x]);
 				data->map->map[y][x] = '0';
 				return ;
 			}
-			x++;
 		}
-		y++;
 	}
 }

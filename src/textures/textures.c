@@ -12,21 +12,17 @@
 
 #include "cub.h"
 
-void	init_textures(char **file, t_data *data)
+int	init_textures(char **file, t_data *data)
 {
-	int	i;
-
-	i = 0;
-	while (i < TEX_COUNT)
-	{
-		data->textures.paths[i] = NULL;
-		i++;
-	}
 	parse_textures(file, data);
-	data->textures.paths[TEX_DOOR] = "img/island/door.xpm";
-	load_textures(data);
+	data->textures.paths[TEX_DOOR] = ft_strdup("img/island/door.xpm");
+	return (load_textures(data));
 }
 
+/*
+** Walks the header (textures, colors and empty lines, in any order) until
+** the first line of the map. A repeated texture replaces the previous one.
+*/
 void	parse_textures(char **file, t_data *data)
 {
 	int	id;
@@ -35,8 +31,11 @@ void	parse_textures(char **file, t_data *data)
 	{
 		id = get_texture_id(*file);
 		if (id != -1)
+		{
+			free(data->textures.paths[id]);
 			data->textures.paths[id] = ft_strtrim(*file + 2, " \n");
-		else
+		}
+		else if (**file != 'F' && **file != 'C' && **file != '\n')
 			break ;
 		file++;
 	}
@@ -60,14 +59,28 @@ int	load_xpm(t_data *data, t_img *img, char *path)
 	return (1);
 }
 
-void	load_textures(t_data *data)
+/*
+** The renderer reads the walls and the door as TEX_WIDTH x TEX_HEIGHT.
+*/
+int	load_textures(t_data *data)
 {
-	int	i;
+	t_img	*img;
+	int		i;
 
-	i = 0;
-	while (i < TEX_COUNT)
+	i = -1;
+	while (++i < TEX_COUNT)
 	{
-		load_xpm(data, &data->textures.images[i], data->textures.paths[i]);
-		i++;
+		img = &data->textures.images[i];
+		if (!data->textures.paths[i])
+			printf("Error\nMissing wall texture (NO, SO, WE, EA)\n");
+		if (!load_xpm(data, img, data->textures.paths[i]))
+			return (0);
+		if (img->width != TEX_WIDTH || img->height != TEX_HEIGHT)
+		{
+			printf("Error\nTexture must be %dx%d: %s\n", TEX_WIDTH,
+				TEX_HEIGHT, data->textures.paths[i]);
+			return (0);
+		}
 	}
+	return (1);
 }

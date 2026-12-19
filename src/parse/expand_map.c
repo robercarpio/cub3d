@@ -41,27 +41,28 @@ static char	*expand_line(char *str, int max_len, char fill)
 char	**expand_map(t_map map)
 {
 	char	**new_map;
+	char	*line;
 	int		i;
 
 	if (map.m_height <= 0 || map.m_width <= 0)
 		return (NULL);
-	new_map = malloc((map.m_height + 1) * sizeof(char *));
+	new_map = ft_calloc(map.m_height + 2, sizeof(char *));
 	if (!new_map)
 		return (NULL);
 	i = 0;
 	while (i < map.m_height)
 	{
-		new_map[i] = ft_strjoin(" ", expand_line(map.map[i], map.m_width, ' '));
+		line = expand_line(map.map[i], map.m_width, ' ');
+		if (line)
+			new_map[i] = ft_strjoin(" ", line);
+		free(line);
 		if (!new_map[i])
 		{
-			while (--i >= 0)
-				free(new_map[i]);
-			free(new_map);
+			free_arr(new_map);
 			return (NULL);
 		}
 		i++;
 	}
 	new_map[i] = fill_str(' ', map.m_width + 1);
-	new_map[++i] = NULL;
 	return (new_map);
 }

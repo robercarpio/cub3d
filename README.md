@@ -150,7 +150,7 @@ Los ajustes duran hasta que cierras el juego; no se guardan en disco.
 
 ## 🗺️ Crea tu propio mapa
 
-Un archivo `.cub` tiene tres partes, en este orden: texturas, colores y mapa.
+Un archivo `.cub` tiene una cabecera, con las texturas y los colores, y después el mapa.
 
 ```text
 NO ./img/island/bamboo.xpm
@@ -185,15 +185,15 @@ C 96,178,235
 | `1` | Pared | 🟩 |
 | `0` | Suelo | 🟨 |
 | `D` | Puerta cerrada | 🟧 |
-| `N` `S` `E` `W` | Posición inicial del jugador | 🔺 |
+| `N` `S` `E` `W` | Posición inicial, mirando al norte, sur, este u oeste | 🔺 |
 | espacio | Exterior (mar) | 🟦 |
 
 ### Reglas
 
 - El archivo debe terminar en `.cub`.
 - El mapa tiene que estar **rodeado de paredes**: ninguna casilla transitable puede tocar el exterior.
-- Incluye **una** posición inicial.
-- Las **cuatro texturas van en las primeras líneas**, seguidas y sin líneas vacías entre ellas.
+- Debe haber **exactamente una** posición inicial. La letra indica hacia dónde miras al empezar.
+- Las cuatro texturas son obligatorias. Texturas y colores pueden ir en cualquier orden, siempre antes del mapa.
 - Las texturas de pared deben ser XPM de **64×64 píxeles**.
 
 ### Texturas incluidas
@@ -329,15 +329,17 @@ cub3d/
 |---|---|
 | `Invalid map file` | Falta el argumento o el archivo no termina en `.cub` |
 | `Invalid characters in the map` | Hay un carácter no permitido, como un tabulador, o una clave de cabecera mal escrita |
+| `exactly one player` | El mapa no tiene posición inicial o tiene más de una |
 | Muestra `mal` y se cierra | El mapa no está cerrado por paredes (`bien` indica que es válido) |
+| `Missing wall texture` | Falta alguna de las claves `NO`, `SO`, `WE` o `EA` |
+| `Texture must be 64x64` | Una textura de pared tiene otro tamaño |
 | `Could not load texture` | La ruta no existe o no lo ejecutas desde la raíz del repositorio |
 | `X11/... No such file` al compilar MiniLibX | Faltan las librerías de desarrollo: repasa los [requisitos](#1-requisitos) |
 
 ### Limitaciones conocidas
 
-- El jugador siempre empieza mirando al norte, aunque el mapa use `S`, `E` o `W`.
-- No se avisa si falta la posición inicial o si hay más de una: se usa la primera.
-- Si el archivo `.cub` no existe o falta una textura de pared, el programa puede cerrarse con un fallo de segmentación.
+- Los colores `F` y `C` no se validan: si faltan o están incompletos se usa negro, y los valores fuera de 0 a 255 no dan error.
+- El tamaño de la ventana es fijo.
 
 ---
 

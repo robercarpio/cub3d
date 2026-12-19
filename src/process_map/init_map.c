@@ -77,6 +77,8 @@ t_map	init_map(char **file)
 	tmp = file;
 	skip_textures(&tmp, &map);
 	map.map = allocate_map(tmp);
+	if (!map.map)
+		return (map);
 	map.m_width = map_width(map.map);
 	map.m_height = map_height(map.map);
 	return (map);

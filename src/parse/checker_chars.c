@@ -17,6 +17,7 @@ int	only_chars_allow(char *str, char *allow)
 	int	i;
 	int	b;
 
+	b = 1;
 	while (*str)
 	{
 		b = 0;

@@ -85,7 +85,9 @@ char	*ft_aux(char **stg)
 	}
 	len = ft_indexof(*stg, '\n') + 1;
 	l = ft_substr(*stg, 0, len);
-	tmp = ft_strdup(*stg + len);
+	tmp = NULL;
+	if ((*stg)[len])
+		tmp = ft_strdup(*stg + len);
 	free(*stg);
 	*stg = tmp;
 	return (l);

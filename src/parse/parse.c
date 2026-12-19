@@ -12,26 +12,25 @@
 
 #include "cub.h"
 
-// static int	count_players(char **map)
-// {
-// 	int	i;
-// 	int	j;
-// 	int	count;
+static int	count_players(char **map)
+{
+	int	i;
+	int	j;
+	int	count;
 
-// 	count = 0;
-// 	i = -1;
-// 	while (++i)
-// 	{
-// 		j = 0;
-// 		while (map[i][j])
-// 		{
-// 			if (map[i][j] == 'P')
-// 				count++;
-// 			j++;
-// 		}
-// 	}
-// 	return (count);
-// }
+	count = 0;
+	i = -1;
+	while (map[++i])
+	{
+		j = -1;
+		while (map[i][++j])
+		{
+			if (ft_strchr("NSEW", map[i][j]))
+				count++;
+		}
+	}
+	return (count);
+}
 
 int	parse(t_data data)
 {
@@ -40,17 +39,16 @@ int	parse(t_data data)
 		printf("Error: Invalid characters in the map.\n");
 		return (0);
 	}
-	// if (count_players(data.map->map) != 1)
-	// 	printf("Error: n player\n");
-	else
+	if (count_players(data.map->map) != 1)
 	{
-		if (closed_map(data))
-			printf("bien\n");
-		else
-		{
-			printf("mal\n");
-			return (0);
-		}
+		printf("Error: The map must have exactly one player (N, S, E, W).\n");
+		return (0);
 	}
+	if (!closed_map(data))
+	{
+		printf("mal\n");
+		return (0);
+	}
+	printf("bien\n");
 	return (1);
 }

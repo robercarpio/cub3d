@@ -96,13 +96,13 @@ void	raycast_dda(t_data *data);
 void	raycast_single_column(t_data *data, int x);
 
 //FREE
-void	free_data(t_data **data);
+void	free_data(t_data *data);
 void	free_arr(char **arr);
 
 //TEXTURES
-void	init_textures(char **file, t_data *data);
+int		init_textures(char **file, t_data *data);
 void	parse_textures(char **file, t_data *data);
-void	load_textures(t_data *data);
+int		load_textures(t_data *data);
 int		load_xpm(t_data *data, t_img *img, char *path);
 
 //STAMINA
@@ -169,7 +169,5 @@ char	*ch_style_name(int index);
 //RENDER
 int		ft_render_frame(t_data *data);
 void	draw_hud(t_data *data);
-
-int		ft_alloc_data(t_data *data, t_map *map);
 
 #endif

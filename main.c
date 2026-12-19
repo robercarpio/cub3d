@@ -14,22 +14,9 @@
 
 int	ft_exit(t_data *data)
 {
-	if (data)
-	{
-		if (data->mlx && data->win)
-			mlx_destroy_window(data->mlx, data->win);
-	}
-	// free_data(&data);
+	free_data(data);
 	exit(EXIT_SUCCESS);
 	return (0);
-}
-
-int	ft_alloc_data(t_data *data, t_map *map)
-{
-	ft_bzero(data, sizeof(t_data));
-	ft_bzero(map, sizeof(t_map));
-	data->map = map;
-	return (1);
 }
 
 int	main(int argc, char *argv[])

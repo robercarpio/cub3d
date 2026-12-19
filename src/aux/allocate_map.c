@@ -50,18 +50,20 @@ char	**allocate_map(char **map)
 	int		i;
 
 	height = map_height(map);
-	arr = malloc((height + 2) * sizeof(char *));
+	arr = ft_calloc(height + 2, sizeof(char *));
 	if (!arr)
 		return (NULL);
 	arr[0] = fill_str(' ', map_width(map));
-	if (!arr[0])
-		return (NULL);
 	i = 0;
-	while (i < height)
+	while (i < height && arr[i])
 	{
-		arr[i + 1] = map[i];
+		arr[i + 1] = ft_strdup(map[i]);
 		i++;
 	}
-	arr[i + 1] = NULL;
+	if (!arr[i])
+	{
+		free_arr(arr);
+		return (NULL);
+	}
 	return (arr);
 }
