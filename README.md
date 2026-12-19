@@ -348,7 +348,7 @@ cub3d/
 Proyecto desarrollado en pareja para 42:
 
 - **Rober Carpio** · [@robercarpio](https://github.com/robercarpio)
-- **Manuel** · Manupoons
+- **Manuel** · [@manupoons](https://github.com/Manupoons)
 
 MiniLibX pertenece a 42 y se distribuye con su propia [licencia](mlx/LICENSE).
 
