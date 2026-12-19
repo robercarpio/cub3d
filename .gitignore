@@ -1,0 +1,22 @@
+# Build output
+/cub3D
+/objects/
+*.o
+*.d
+*.a
+
+# MiniLibX generated files
+/mlx/obj/
+/mlx/Makefile.gen
+/mlx/test/
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Debug
+core
+core.*
+vgcore.*
