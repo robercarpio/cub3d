@@ -1,0 +1,23 @@
+/* XPM */
+static char *icon_fist[] = {
+"15 12 7 1",
+"a c None",
+"b c #0C0C10",
+"c c #F6CCA0",
+"d c #C4865C",
+"e c #E2A878",
+"f c #966040",
+"g c #586436",
+"aaabbbbbbbbbaaa",
+"aabcccccccccbaa",
+"abdcdcdcdcdccba",
+"abeeeeeeeeeeeeb",
+"abedededededeeb",
+"beeeeeeeeeeeeba",
+"bfffffeeeeeeeba",
+"abbbbbeeeeeeeba",
+"aaaabeeeeeeebaa",
+"aaaabgggggggbaa",
+"aaaabgggggggbaa",
+"aaaabbbbbbbbbaa"
+};

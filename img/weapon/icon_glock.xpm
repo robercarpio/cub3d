@@ -1,0 +1,21 @@
+/* XPM */
+static char *icon_glock[] = {
+"20 12 5 1",
+"a c None",
+"b c #0C0C10",
+"c c #969CA6",
+"d c #4E525C",
+"e c #2E2F33",
+"aaaaaaaaaaaaaaaaaaaa",
+"abbbbbbbbbbbbbbbbbba",
+"abccccccccccccccccba",
+"abddddddddddddddddba",
+"abbbbbbbbbbbbbbbbbba",
+"aaaaaaabeeebebeeeeba",
+"aaaaaaaabbbabeeeeeba",
+"aaaaaaaaaaaabeeeebaa",
+"aaaaaaaaaaaabeeeebaa",
+"aaaaaaaaaaabeeeebaaa",
+"aaaaaaaaaaabeeeebaaa",
+"aaaaaaaaaaabbbbbbaaa"
+};
